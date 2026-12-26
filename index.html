@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>QorHub Agentic Receipt Desk — Open Agentic Web</title>
+    <meta
+      name="description"
+      content="Conforming Open Agentic Web site with a 3-agent browser network backed by QorHub's Rust-to-Wasm ML-DSA-65 + Ed25519 receipt checker."
+    >
+    <link rel="icon" type="image/svg+xml" href="./qorhub-logo.svg">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand-lockup" href="#top" aria-label="QorHub Agentic Receipt Desk">
+          <img src="./qorhub-logo.svg" alt="QorHub" class="brand-logo" width="132" height="36">
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-subtitle">Agentic Receipt Desk</span>
+        </a>
+        <nav class="topbar-nav" aria-label="Primary">
+          <a href="#workbench">Workbench</a>
+          <a href="#agent-desk">3-Agent Chat</a>
+          <a href="#bridge-panel">Peer Bridge</a>
+          <button type="button" class="btn-ghost btn-sm" id="open-byok-drawer">BYOK / Otari</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="container main-shell">
+      <!-- HERO + MOTION-ANIMATED 3-AGENT PIPELINE -->
+      <section class="hero-card reveal-up" aria-labelledby="hero-title">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow-row">
+              <span class="pill pill-violet">Open Agentic Web · MVP Profile 0.3</span>
+              <span class="pill pill-neutral" id="wasm-pill">Wasm Kernel: Loading…</span>
+            </div>
+            <h1 id="hero-title">
+              Client-side post-quantum receipt checking for autonomous browser agents.
+            </h1>
+            <p class="hero-lead">
+              A 3-agent browser network backed by QorHub's Rust-to-Wasm
+              <strong>ML-DSA-65 + Ed25519</strong> kernel. Inspect <code>qor.bundle.v2</code>
+              handoff receipts, run all 34 conformance vectors locally with zero server calls,
+              and share read-only checks with peer agentic websites.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn-primary" id="hero-run-pass">
+                Inspect Sample Receipt
+              </button>
+              <button type="button" class="btn-secondary" id="hero-run-conformance">
+                Run 34 Conformance Vectors
+              </button>
+              <a class="btn-ghost" href="#agent-desk">Open 3-Agent Chat</a>
+            </div>
+          </div>
+
+          <!-- LIVE ANIMATED 3-AGENT CRYPTOGRAPHIC PIPELINE -->
+          <div class="pipeline-stage" aria-label="Animated 3-agent cryptographic pipeline">
+            <div class="pipeline-header">
+              <span class="pipeline-title">3-Agent Cryptographic Pipeline</span>
+              <span class="pipeline-latency" id="pipeline-latency">Ready · 0.00 ms</span>
+            </div>
+
+            <svg
+              class="pipeline-svg"
+              viewBox="0 0 560 220"
+              role="img"
+              aria-label="Front Desk to Post-Quantum Receipt Checker to Policy Advisor flow"
+            >
+              <defs>
+                <filter id="packet-glow" x="-60%" y="-60%" width="220%" height="220%">
+                  <feGaussianBlur stdDeviation="3.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Connecting Bezier Edges -->
+              <path id="edge-1" class="edge-base" d="M 152 72 C 186 72, 186 72, 214 72" />
+              <path id="edge-1-flow" class="edge-flow" d="M 152 72 C 186 72, 186 72, 214 72" />
+
+              <path id="edge-2" class="edge-base" d="M 358 72 C 392 72, 392 72, 418 72" />
+              <path id="edge-2-flow" class="edge-flow" d="M 358 72 C 392 72, 392 72, 418 72" />
+
+              <!-- Feedback Return Arc from Wasm / Advisor to Verdict Seal -->
+              <path id="edge-3" class="edge-base edge-subtle" d="M 286 112 C 286 154, 340 166, 396 166" />
+              <path id="edge-3-flow" class="edge-flow" d="M 286 112 C 286 154, 340 166, 396 166" />
+
+              <!-- Animated Traveling Data Packets -->
+              <circle id="packet-1" class="data-packet" r="5" cx="152" cy="72" filter="url(#packet-glow)" />
+              <circle id="packet-2" class="data-packet" r="5" cx="358" cy="72" filter="url(#packet-glow)" />
+              <circle id="packet-3" class="data-packet" r="5" cx="286" cy="112" filter="url(#packet-glow)" />
+
+              <!-- Node 1: Front Desk -->
+              <g class="agent-node" id="node-front_desk" data-state="idle" transform="translate(18, 32)">
+                <rect class="node-ring" x="-4" y="-4" width="142" height="88" rx="18" />
+                <rect class="node-card" width="134" height="80" rx="14" />
+                <circle class="node-dot" cx="18" cy="22" r="4.5" />
+                <text class="node-kicker" x="30" y="26">AGENT 01</text>
+                <text class="node-label" x="14" y="49">Front Desk</text>
+                <text class="node-sub" x="14" y="66">Routes &amp; frames</text>
+              </g>
+
+              <!-- Node 2: PQ Receipt Checker -->
+              <g class="agent-node" id="node-receipt_checker" data-state="idle" transform="translate(214, 32)">
+                <rect class="node-ring" x="-4" y="-4" width="152" height="88" rx="18" />
+                <rect class="node-card" width="144" height="80" rx="14" />
+                <circle class="node-dot" cx="18" cy="22" r="4.5" />
+                <text class="node-kicker" x="30" y="26">AGENT 02 · WASM</text>
+                <text class="node-label" x="14" y="49">Receipt Checker</text>
+                <text class="node-sub" x="14" y="66">ML-DSA-65 + Ed25519</text>
+              </g>
+
+              <!-- Node 3: Policy Advisor -->
+              <g class="agent-node" id="node-policy_advisor" data-state="idle" transform="translate(418, 32)">
+                <rect class="node-ring" x="-4" y="-4" width="132" height="88" rx="18" />
+                <rect class="node-card" width="124" height="80" rx="14" />
+                <circle class="node-dot" cx="18" cy="22" r="4.5" />
+                <text class="node-kicker" x="30" y="26">AGENT 03</text>
+                <text class="node-label" x="14" y="49">Policy Advisor</text>
+                <text class="node-sub" x="14" y="66">Fix &amp; scope</text>
+              </g>
+
+              <!-- Morphing Verdict Seal -->
+              <g id="verdict-seal" class="verdict-seal" data-tone="idle" transform="translate(396, 136)">
+                <rect class="seal-pulse" x="-4" y="-4" width="154" height="68" rx="18" />
+                <rect class="seal-body" width="146" height="60" rx="14" />
+                <text class="seal-kicker" x="16" y="22">KERNEL VERDICT</text>
+                <text id="seal-status-text" class="seal-status" x="16" y="44">STANDBY</text>
+              </g>
+
+              <!-- Left Footer Stamp -->
+              <g transform="translate(18, 146)">
+                <text class="stage-meta-title" x="0" y="14">OFFLINE RUST-TO-WASM KERNEL</text>
+                <text id="stage-wasm-hash" class="stage-meta-hash" x="0" y="34">sha256: loading…</text>
+                <text class="stage-meta-note" x="0" y="52">Zero backend inference · Fail-closed pins</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: ZERO-KEY INSTANT INTERACTIVE WORKBENCH -->
+      <section id="workbench" class="section-block reveal-up" aria-labelledby="workbench-title">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Zero-Key Instant Workbench</span>
+            <h2 id="workbench-title">Run real post-quantum checks immediately in your browser</h2>
+          </div>
+          <p class="section-desc">
+            Every scenario below executes QorHub's compiled Rust Wasm module locally. Click any card
+            to trigger the animated agent pipeline and inspect the fail-closed output.
+          </p>
+        </div>
+
+        <div class="scenario-grid" role="group" aria-label="Interactive receipt checking scenarios">
+          <button type="button" class="scenario-card" data-scenario="pass">
+            <span class="scenario-badge badge-pass">PASS PATH</span>
+            <h3>Passing Receipt (<code>qor.bundle.v2</code>)</h3>
+            <p>Disjoint KEL roots, valid dual commit pins, and matching ML-DSA-65 + Ed25519 seals.</p>
+          </button>
+
+          <button type="button" class="scenario-card" data-scenario="mutated_head">
+            <span class="scenario-badge badge-fail">FAIL CLOSED</span>
+            <h3>Mutated Head SHA (<code>HEAD_SHA_MISMATCH</code>)</h3>
+            <p>Mutates the pinned commit SHA live to trigger <code>FAIL_SOD_VIOLATION</code> and Policy Advisor guidance.</p>
+          </button>
+
+          <button type="button" class="scenario-card" data-scenario="missing_policy">
+            <span class="scenario-badge badge-fail">POLICY GATE</span>
+            <h3>Missing Policy Pin (<code>DUAL_PIN_REQUIRED</code>)</h3>
+            <p>Omits the caller-pinned SoD policy to demonstrate strict fail-closed enforcement.</p>
+          </button>
+
+          <button type="button" class="scenario-card" data-scenario="conformance">
+            <span class="scenario-badge badge-violet">34 VECTORS</span>
+            <h3>34-Vector Conformance Suite</h3>
+            <p>Runs all 34 cryptographic conformance vectors in local WebAssembly against the pinned digest.</p>
+          </button>
+        </div>
+
+        <!-- Animated 34-Vector Sweep Strip -->
+        <div id="conformance-sweep-wrap" class="conformance-sweep-wrap" hidden>
+          <div class="sweep-header">
+            <span class="sweep-label">Conformance Vector Sweep</span>
+            <span id="sweep-count" class="sweep-count">0 / 34</span>
+          </div>
+          <div id="sweep-cells" class="sweep-cells" aria-label="34 conformance vector indicators"></div>
+        </div>
+
+        <!-- Live Result Panel -->
+        <div id="result-card" class="result-card" data-tone="idle" aria-live="polite">
+          <div class="result-top">
+            <div class="result-status-group">
+              <span id="result-badge" class="result-badge">READY</span>
+              <div>
+                <h3 id="result-title">Select a scenario or drop a bundle below</h3>
+                <p id="result-code" class="result-code">Waiting for Wasm kernel execution…</p>
+              </div>
+            </div>
+            <div class="result-metrics">
+              <span class="metric-chip" id="result-latency">0.00 ms</span>
+              <span class="metric-chip" id="result-scope">Offline Wasm</span>
+            </div>
+          </div>
+
+          <div class="result-body-grid">
+            <div class="result-col">
+              <h4>Kernel Finding</h4>
+              <p id="result-explanation">
+                Click any scenario card above to run QorHub's ML-DSA-65 + Ed25519 checker in local WebAssembly.
+              </p>
+            </div>
+            <div class="result-col">
+              <h4>Policy Advisor Remediation</h4>
+              <p id="result-remediation">
+                Policy Advisor maps every check code to concrete, honest scope boundaries and next steps.
+              </p>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect exact JSON output &amp; Wasm SHA-256 fingerprint</summary>
+            <pre id="result-json" class="code-block">{}</pre>
+          </details>
+        </div>
+
+        <!-- Drag-and-Drop / Paste Custom Bundle Zone -->
+        <div class="custom-zone-card">
+          <div class="custom-zone-head">
+            <div>
+              <h3>Drop or Paste a Custom <code>qor.bundle.v2</code> Receipt</h3>
+              <p>Checked 100% locally in browser memory — your bundle never leaves your device.</p>
+            </div>
+            <button type="button" class="btn-ghost btn-sm" id="load-sample-into-custom">
+              Load Sample into Editor
+            </button>
+          </div>
+
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop a qor.bundle.v2 JSON file here or click to choose a file">
+            <input type="file" id="bundle-file-input" accept=".json,application/json" hidden>
+            <span class="dropzone-title">Drop a <code>.json</code> receipt file here, or click to browse</span>
+            <span class="dropzone-sub">Strict JCS canonicalization · Caller-pinned head SHA, tree SHA-256, and SoD policy</span>
+          </div>
+
+          <div class="custom-grid">
+            <label class="field">
+              <span>Bundle JSON (<code>qor.bundle.v2</code>)</span>
+              <textarea id="custom-bundle-json" rows="5" placeholder='{"schema":"qor.bundle.v2", ...}'></textarea>
+            </label>
+            <div class="pin-fields">
+              <label class="field">
+                <span>Pinned <code>head_sha</code> (40 hex)</span>
+                <input type="text" id="custom-head-sha" placeholder="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa">
+              </label>
+              <label class="field">
+                <span>Pinned <code>tree_sha256</code> (64 hex)</span>
+                <input type="text" id="custom-tree-sha" placeholder="64-hex tree digest">
+              </label>
+              <label class="field">
+                <span>Pinned SoD Policy JSON</span>
+                <input type="text" id="custom-policy-json" placeholder='{"schema":"qorhub.policy.v2",...}'>
+              </label>
+              <button type="button" class="btn-primary" id="run-custom-bundle">
+                Check Custom Bundle Locally
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: INTERACTIVE 3-AGENT OPEN AGENTIC WEB CHAT -->
+      <section id="agent-desk" class="section-block reveal-up" aria-labelledby="agent-desk-title">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Open Agentic Web Runtime · 3-Agent Network</span>
+            <h2 id="agent-desk-title">Chat with the QorHub Agent Network</h2>
+          </div>
+          <div class="desk-toolbar">
+            <button type="button" class="btn-secondary btn-sm" id="run-local-demo-turn">
+              Run Local Demo Turn (No Key Needed)
+            </button>
+            <span id="assistant-status" class="status-pill">Booting runtime…</span>
+          </div>
+        </div>
+
+        <!-- Deterministic Local Demo Choreography Trace (no key required) -->
+        <div id="demo-trace-card" class="demo-trace-card" hidden>
+          <div class="demo-trace-head">
+            <strong>Local 3-Agent Choreography Trace</strong>
+            <button type="button" class="btn-ghost btn-sm" id="close-demo-trace">Hide</button>
+          </div>
+          <ol id="demo-trace-list" class="demo-trace-list"></ol>
+        </div>
+
+        <!-- Cognizant Reference Runtime Mount -->
+        <div id="agent-app" class="agent-app-mount"></div>
+      </section>
+
+      <!-- SECTION 3: CROSS-SITE BRIDGE INSPECTOR -->
+      <section id="bridge-panel" class="section-block reveal-up" aria-labelledby="bridge-title">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Cross-Site Action Bridge · Read-Only</span>
+            <h2 id="bridge-title">Peer-Site Bridge Inspector</h2>
+          </div>
+          <p class="section-desc">
+            Other Open Agentic Web sites can load <code>./bridge/action-bridge.html</code> in a hidden
+            frame and invoke QorHub's read-only Wasm receipt checker with zero server round-trips.
+          </p>
+        </div>
+
+        <div class="bridge-grid">
+          <div class="bridge-card">
+            <h3>Published Open Agentic Web Endpoints</h3>
+            <ul class="artifact-list">
+              <li>
+                <span>Site Manifest</span>
+                <a href="./agent-manifest.json" target="_blank" rel="noopener"><code>./agent-manifest.json</code></a>
+              </li>
+              <li>
+                <span>3-Agent Network JSON</span>
+                <a href="./qorhub_receipt_desk.network.json" target="_blank" rel="noopener"><code>./qorhub_receipt_desk.network.json</code></a>
+              </li>
+              <li>
+                <span>Action Bridge Frame</span>
+                <a href="./bridge/action-bridge.html" target="_blank" rel="noopener"><code>./bridge/action-bridge.html</code></a>
+              </li>
+              <li>
+                <span>Bridge Actions Module</span>
+                <a href="./bridge/bridge-actions.js" target="_blank" rel="noopener"><code>./bridge/bridge-actions.js</code></a>
+              </li>
+            </ul>
+
+            <h4 class="subhead">Exposed Read-Only Actions</h4>
+            <div class="chip-wrap">
+              <span class="tool-chip">check_sample_bundle</span>
+              <span class="tool-chip">inspect_bundle_v2</span>
+              <span class="tool-chip">run_conformance_suite</span>
+              <span class="tool-chip">explain_failure_class</span>
+            </div>
+          </div>
+
+          <div class="bridge-card">
+            <div class="bridge-test-head">
+              <h3>Test Peer-Site Action</h3>
+              <span id="bridge-latency" class="metric-chip">Idle</span>
+            </div>
+            <p class="bridge-note">
+              Invokes the registered read-only handler in <code>bridge/bridge-actions.js</code>
+              exactly as a peer Open Agentic Web site receives it.
+            </p>
+            <div class="bridge-controls">
+              <select id="bridge-action-select" aria-label="Select bridge action to test">
+                <option value="check_sample_bundle:pass">check_sample_bundle ("pass")</option>
+                <option value="check_sample_bundle:mutated_head">check_sample_bundle ("mutated_head")</option>
+                <option value="run_conformance_suite">run_conformance_suite ()</option>
+                <option value="explain_failure_class:FAIL_SOD_VIOLATION">explain_failure_class ("FAIL_SOD_VIOLATION")</option>
+              </select>
+              <button type="button" class="btn-primary btn-sm" id="test-bridge-btn">
+                Test Peer-Site Action
+              </button>
+            </div>
+            <pre id="bridge-output" class="code-block">Click "Test Peer-Site Action" to inspect the exact read-only JSON response.</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SLIDE-OVER BYOK / MOZILLA OTARI DRAWER -->
+    <div id="byok-backdrop" class="drawer-backdrop" hidden></div>
+    <aside id="byok-drawer" class="drawer" aria-hidden="true" aria-labelledby="byok-drawer-title">
+      <div class="drawer-head">
+        <h3 id="byok-drawer-title">Bring Your Own Key (BYOK / Otari)</h3>
+        <button type="button" class="btn-ghost btn-sm" id="close-byok-drawer" aria-label="Close settings drawer">Close</button>
+      </div>
+      <div class="drawer-body">
+        <p>
+          QorHub Agentic Receipt Desk runs 100% in your browser. All cryptographic receipt checks
+          and all 34 conformance vectors execute locally in WebAssembly with <strong>no API key</strong>.
+        </p>
+        <p>
+          To converse with the 3-agent natural-language network (<code>front_desk</code>,
+          <code>receipt_checker</code>, <code>policy_advisor</code>), open the
+          <strong>AI model settings</strong> panel inside the 3-Agent Chat below and paste your own
+          <strong>Mozilla Otari</strong> or OpenAI-compatible router key.
+        </p>
+        <ul class="drawer-list">
+          <li><strong>Default Router:</strong> <code>https://api.otari.ai/api/v1</code></li>
+          <li><strong>Key Scope:</strong> Stored only in your browser session/storage; sent strictly to your chosen model router.</li>
+          <li><strong>Peer Policy:</strong> Fail-closed (<code>allowed_peers: []</code>); read-only Wasm bridge only.</li>
+        </ul>
+        <a href="#agent-desk" class="btn-primary" id="drawer-jump-chat">Jump to 3-Agent Chat Settings</a>
+      </div>
+    </aside>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>QorHub Agentic Receipt Desk</strong> · Built for the Open Agentic Web Challenge
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/ConWan30/qorhub" target="_blank" rel="noopener">ConWan30/qorhub</a>
+          <a href="https://github.com/ConWan30/qorhub-agentic-web" target="_blank" rel="noopener">Source Repo</a>
+          <span>MIT OR Apache-2.0</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- QorHub Local Rust-to-Wasm Kernel & Sample Bundles (zero external requests) -->
+    <script src="./wasm/qor-verify-wasm.js"></script>
+    <script src="./wasm/conformance-vectors.js"></script>
+    <script src="./wasm/check-core.js"></script>
+    <script src="./wasm/bundle-v2.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

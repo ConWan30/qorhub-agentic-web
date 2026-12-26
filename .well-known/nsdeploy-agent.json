@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "qorhub_receipt_desk",
+  "front_man": "front_desk",
+  "available": false,
+  "reason": "Static GitHub Pages bundle; local stdio MCP is available via qor-inspector-mcp in ConWan30/qorhub."
+}

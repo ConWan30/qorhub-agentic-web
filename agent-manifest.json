@@ -1,0 +1,83 @@
+{
+  "brand": "QorHub Agentic Receipt Desk",
+  "networks": [
+    {
+      "name": "qorhub_receipt_desk",
+      "front_man": "front_desk",
+      "hocon": "./qorhub_receipt_desk.network.json",
+      "description": "Inspect post-quantum ML-DSA-65 + Ed25519 qor.bundle.v2 handoff receipts locally in the browser, run all 34 conformance vectors, and explain fail-closed check codes.",
+      "tags": [
+        "agentified-website",
+        "cryptography",
+        "post-quantum",
+        "wasm"
+      ],
+      "sample_queries": [
+        "Check the passing qor.bundle.v2 sample receipt and report the SHA-256 fingerprint.",
+        "Run the mutated head SHA scenario and explain why it fails closed.",
+        "Run the 34-vector conformance suite in WebAssembly and report the result.",
+        "What does DUAL_PIN_REQUIRED mean and how do I fix it?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Fail-closed peer policy: no outbound peer calls are allowed by default. Only read-only local WebAssembly receipt-checking actions are exposed via the action bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "qorhub_receipt_desk",
+    "front_man": "front_desk",
+    "available": false,
+    "reason": "Static GitHub Pages bundle; local stdio MCP is available via qor-inspector-mcp in ConWan30/qorhub."
+  },
+  "theme": {
+    "primary": "#4334b8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "qorhub_receipt_desk",
+        "front_man": "front_desk",
+        "aliases": [
+          "qorhub_receipt_desk",
+          "front_desk",
+          "qorhub_checker"
+        ],
+        "url": "qorhub_receipt_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "check_sample_bundle",
+      "check_custom_bundle",
+      "run_conformance_suite",
+      "list_failure_classes",
+      "explain_failure_class"
+    ]
+  }
+}

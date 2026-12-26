@@ -1,0 +1,19 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "qorhub_receipt_desk",
+      "front_man": "front_desk",
+      "aliases": [
+        "qorhub_receipt_desk",
+        "front_desk",
+        "qorhub_checker"
+      ],
+      "url": "qorhub_receipt_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,19 @@
+<!doctype html>
+<!--
+  Open Agentic Web Action Bridge for QorHub Agentic Receipt Desk.
+  Peer agentic websites load this page in a hidden frame to invoke read-only
+  client-side WebAssembly receipt-checking actions.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <title>QorHub Action Bridge</title>
+    <script src="../wasm/qor-verify-wasm.js"></script>
+    <script src="../wasm/conformance-vectors.js"></script>
+    <script src="../wasm/check-core.js"></script>
+    <script src="../wasm/bundle-v2.js"></script>
+    <script type="module" src="../runtime/action-bridge.js"></script>
+  </head>
+  <body></body>
+</html>
