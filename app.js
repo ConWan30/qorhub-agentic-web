@@ -10,6 +10,45 @@ import { registerActions as registerBridgeActions } from "./bridge/bridge-action
 
 const $ = (id) => document.getElementById(id);
 
+function prefersReducedMotion() {
+  return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+
+// Smoothly animate a glowing SVG packet along an exact curved Bezier path
+function fireSignalAlongPath(pathId, circleId, tone, durationMs = 420) {
+  const path = $(pathId);
+  const dot = $(circleId);
+  if (!path || !dot) return;
+
+  dot.classList.remove("tone-pass", "tone-fail");
+  if (tone === "pass") dot.classList.add("tone-pass");
+  if (tone === "fail") dot.classList.add("tone-fail");
+
+  if (prefersReducedMotion() || typeof path.getTotalLength !== "function") {
+    dot.style.opacity = "0";
+    return;
+  }
+
+  const len = path.getTotalLength();
+  const start = performance.now();
+  dot.style.opacity = "1";
+
+  const frame = (now) => {
+    const rawT = Math.min(1, (now - start) / durationMs);
+    // Ease out cubic
+    const t = 1 - Math.pow(1 - rawT, 3);
+    const pt = path.getPointAtLength(len * t);
+    dot.setAttribute("cx", pt.x.toFixed(1));
+    dot.setAttribute("cy", pt.y.toFixed(1));
+    if (rawT < 1) {
+      window.requestAnimationFrame(frame);
+    } else {
+      dot.style.opacity = "0";
+    }
+  };
+  window.requestAnimationFrame(frame);
+}
+
 // Build the 34 visual vector cells
 function initSweepCells() {
   const host = $("sweep-cells");
@@ -31,8 +70,7 @@ function animateConformanceSweep(passedCount) {
   cells.forEach((c) => c.classList.remove("lit"));
   countEl.textContent = "0 / 34";
 
-  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduced) {
+  if (prefersReducedMotion()) {
     for (let i = 0; i < Math.min(passedCount, cells.length); i += 1) {
       cells[i].classList.add("lit");
     }
@@ -49,12 +87,12 @@ function animateConformanceSweep(passedCount) {
     cells[idx].classList.add("lit");
     idx += 1;
     countEl.textContent = idx + " / 34";
-    window.setTimeout(tick, 18);
+    window.setTimeout(tick, 14);
   };
   tick();
 }
 
-// Animate the 3-agent SVG pipeline and morphing verdict seal
+// Animate the 3-agent curved SVG pipeline and morphing verdict seal
 function animatePipeline(nodes, payload) {
   const tone = payload && payload.pass ? "pass" : "fail";
   const allNodes = ["front_desk", "receipt_checker", "policy_advisor"];
@@ -63,50 +101,75 @@ function animatePipeline(nodes, payload) {
     if (el) el.setAttribute("data-state", "idle");
   });
 
-  const edge1 = $("edge-1-flow");
-  const edge2 = $("edge-2-flow");
-  const edge3 = $("edge-3-flow");
-  [edge1, edge2, edge3].forEach((e) => {
-    if (!e) return;
-    e.classList.remove("active", "tone-pass", "tone-fail");
-    void e.getBoundingClientRect();
+  ["rail-1-active", "rail-2-active", "rail-3-active", "rail-4-active"].forEach((id) => {
+    const el = $(id);
+    if (el) el.classList.remove("lit", "tone-pass", "tone-fail");
   });
-
-  const seal = $("verdict-seal");
-  const sealText = $("seal-status-text");
-  const latencyEl = $("pipeline-latency");
 
   const setNode = (name, state) => {
     const el = $("node-" + name);
     if (el) el.setAttribute("data-state", state);
   };
 
-  setNode("front_desk", "active");
-  if (edge1) edge1.classList.add("active");
+  const lightRail = (id, t) => {
+    const el = $(id);
+    if (!el) return;
+    el.classList.add("lit");
+    if (t === "pass") el.classList.add("tone-pass");
+    if (t === "fail") el.classList.add("tone-fail");
+  };
 
+  // Stage 1: Front Desk receives and routes
+  setNode("front_desk", "active");
+  lightRail("rail-1-active", "");
+  fireSignalAlongPath("rail-1", "sig-1", "", 300);
+
+  // Stage 2: Receipt Checker executes Wasm
   window.setTimeout(() => {
     setNode("front_desk", tone);
     if (nodes.includes("receipt_checker")) {
       setNode("receipt_checker", "active");
-      if (edge3) {
-        edge3.classList.add("active", tone === "pass" ? "tone-pass" : "tone-fail");
-      }
+      lightRail("rail-3-active", tone);
+      fireSignalAlongPath("rail-3", "sig-3", tone, 360);
     }
     if (nodes.includes("policy_advisor")) {
-      if (edge2) edge2.classList.add("active", tone === "pass" ? "tone-pass" : "tone-fail");
+      lightRail("rail-2-active", tone);
+      fireSignalAlongPath("rail-2", "sig-2", tone, 320);
     }
-  }, 160);
+  }, 150);
 
+  // Stage 3: Policy Advisor + Verdict Seal stamps
   window.setTimeout(() => {
     if (nodes.includes("receipt_checker")) setNode("receipt_checker", tone);
-    if (nodes.includes("policy_advisor")) setNode("policy_advisor", tone);
+    if (nodes.includes("policy_advisor")) {
+      setNode("policy_advisor", tone);
+      lightRail("rail-4-active", tone);
+      fireSignalAlongPath("rail-4", "sig-4", tone, 260);
+    }
+
+    const seal = $("verdict-seal");
+    const sealText = $("seal-status-text");
+    const sealSub = $("seal-sub-text");
+    const latencyEl = $("pipeline-latency");
+    const dotEl = $("instrument-dot");
+
     if (seal) {
       seal.setAttribute("data-tone", "idle");
       void seal.getBoundingClientRect();
       seal.setAttribute("data-tone", tone);
     }
-    if (sealText) {
-      sealText.textContent = tone === "pass" ? "PASS" : "FAIL CLOSED";
+    if (dotEl) dotEl.setAttribute("data-tone", tone);
+    if (sealText) sealText.textContent = tone === "pass" ? "PASS" : "FAIL CLOSED";
+    if (sealSub) {
+      const mapSub = {
+        CRYPTOGRAPHIC_CHAIN_VALID_UNANCHORED: "ML-DSA-65 + Ed25519",
+        CONFORMANCE_34_OF_34: "34 / 34 VECTORS",
+        FAIL_SOD_VIOLATION: "HEAD_SHA_MISMATCH",
+        DUAL_PIN_REQUIRED: "POLICY PIN REQUIRED",
+      };
+      const rawCode = String((payload && payload.code) || (tone === "pass" ? "VALID" : "REJECTED"));
+      const clean = mapSub[rawCode] || (rawCode.length > 20 ? rawCode.slice(0, 19) + "…" : rawCode);
+      sealSub.textContent = clean;
     }
     if (latencyEl && payload && typeof payload.elapsedMs === "number") {
       latencyEl.textContent = (tone === "pass" ? "PASS · " : "FAIL · ") + payload.elapsedMs.toFixed(2) + " ms";
@@ -156,7 +219,6 @@ function runScenario(scenario) {
   return res;
 }
 
-// Listen to events emitted by BOTH page buttons and Open Agentic Web runtime tool calls
 window.addEventListener("qor:pipeline-event", (ev) => {
   const detail = ev.detail || {};
   if (detail.payload) {
@@ -164,7 +226,6 @@ window.addEventListener("qor:pipeline-event", (ev) => {
   }
 });
 
-// Wire up Workbench UI
 function initWorkbench() {
   initSweepCells();
   try {
@@ -172,7 +233,7 @@ function initWorkbench() {
     const meta = getKernelMeta();
     const shortHash = String(meta.wasmSha256).slice(0, 16) + "…";
     if ($("wasm-pill")) $("wasm-pill").textContent = "Wasm: " + shortHash;
-    if ($("stage-wasm-hash")) $("stage-wasm-hash").textContent = "sha256: " + String(meta.wasmSha256).slice(0, 28) + "…";
+    if ($("stage-wasm-hash")) $("stage-wasm-hash").textContent = "sha256: " + String(meta.wasmSha256).slice(0, 18) + "…";
   } catch (err) {
     if ($("wasm-pill")) $("wasm-pill").textContent = "Wasm Error: " + err.message;
   }
@@ -180,6 +241,14 @@ function initWorkbench() {
   document.querySelectorAll(".scenario-card").forEach((btn) => {
     btn.addEventListener("click", () => runScenario(btn.dataset.scenario));
   });
+
+  // Make pipeline SVG nodes interactive too
+  const nodeFront = $("node-front_desk");
+  const nodeChecker = $("node-receipt_checker");
+  const nodeAdvisor = $("node-policy_advisor");
+  if (nodeFront) nodeFront.addEventListener("click", () => runScenario("pass"));
+  if (nodeChecker) nodeChecker.addEventListener("click", () => runScenario("conformance"));
+  if (nodeAdvisor) nodeAdvisor.addEventListener("click", () => runScenario("mutated_head"));
 
   if ($("hero-run-pass")) {
     $("hero-run-pass").addEventListener("click", () => {
@@ -195,7 +264,6 @@ function initWorkbench() {
     });
   }
 
-  // Custom bundle editor & drag-and-drop
   const fillSampleCustom = () => {
     const meta = getKernelMeta();
     $("custom-bundle-json").value = globalThis.QOR_BUNDLE_V2 || "";
@@ -263,7 +331,6 @@ function initWorkbench() {
     });
   }
 
-  // Deterministic Local Demo Turn (works with zero API key)
   if ($("run-local-demo-turn")) {
     $("run-local-demo-turn").addEventListener("click", () => {
       const card = $("demo-trace-card");
@@ -304,7 +371,6 @@ function initWorkbench() {
     });
   }
 
-  // Bridge Inspector tester
   const bridgeRegistry = new Map();
   registerBridgeActions({
     register(def) {
@@ -340,7 +406,6 @@ function initWorkbench() {
     });
   }
 
-  // Slide-over BYOK Drawer
   const openDrawer = () => {
     $("byok-backdrop").hidden = false;
     $("byok-drawer").classList.add("is-open");
@@ -357,11 +422,9 @@ function initWorkbench() {
   if ($("byok-backdrop")) $("byok-backdrop").addEventListener("click", closeDrawer);
   if ($("drawer-jump-chat")) $("drawer-jump-chat").addEventListener("click", closeDrawer);
 
-  // Auto-run the passing sample receipt once on load so the workbench is alive immediately
   runScenario("pass");
 }
 
-// Boot Cognizant's Open Agentic Web reference runtime in #agent-app
 async function bootAgentRuntime() {
   const statusEl = $("assistant-status");
   const siteBase = new URL("./", import.meta.url).href;

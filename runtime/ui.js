@@ -787,7 +787,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   const splitBrand = (brand) => {
     const ch = Array.from(brand || "");
     if (ch[0] && ch[0].codePointAt(0) > 0x2000) return { icon: ch[0], label: ch.slice(1).join("").trim() };
-    return { icon: "🧭", label: brand || "" };
+    return { icon: "◆", label: brand || "" };
   };
   const localHost = location.host;
   const nodeMeta = new Map(); // host -> {label, role, icon, kind, origin, address}
